@@ -35,6 +35,17 @@ Every KPI is computed once in `server/dashboard_logic.py`, then served by `/api/
 
 More screenshots: [Inflation & Real Returns](docs/screenshots/dashboard-inflation.png), [Methodology & Data](docs/screenshots/dashboard-methodology.png). The Power BI version of the same model is in [docs/powerbi_dashboard.md](docs/powerbi_dashboard.md).
 
+Sentiment Signals (signals.html)
+
+A leakage-safe news-sentiment pipeline (`ml/`) that predicts whether each of 22 stocks (including WMT, TGT, COST, KR and ACI) closes higher the next session.
+
+  - Headlines from FNSPID (Nasdaq.com, 2022–2023), Yahoo Finance (live) and the New York Times Archive API are cleaned, mapped to trading days with a 4 PM ET known-by rule, and scored with FinBERT.
+  - Five models (two baselines, logistic regression, random forest, gradient boosting) are compared with purged walk-forward validation, a six-month hold-out, bootstrap confidence intervals, a cost-aware backtest and SHAP.
+  - Result: no model beat a coin flip on the hold-out, and adding sentiment changed AUC by −0.010 (95% CI −0.040 to +0.019). Sentiment tracks the previous day's move, not the next day's.
+  - A daily job logs each prediction and checks it the next day. The page shows today's calls, per-ticker sentiment and headlines, the live track record, and the full evaluation.
+
+Full write-up, pipeline diagram, leakage rules, results and setup: [ml/README.md](ml/README.md).
+
 3. Installation
 
     Prerequisites
@@ -81,6 +92,9 @@ More screenshots: [Inflation & Real Returns](docs/screenshots/dashboard-inflatio
     - scripts/reconcile_kpis.py — checks dashboard KPIs against the original calculation engines
     - powerbi_export/ — committed CSV snapshot used by the Power BI report
     - docs/ — Power BI build guide and dashboard screenshots
+    - signals.html, js/signals.js — Sentiment Signals page; server/signals_logic.py serves /api/signals/* read-only from data/sentiment.db
+    - ml/ — sentiment pipeline (collect, clean, FinBERT, features, models, daily predictions); see ml/README.md. Its dependencies are in requirements-ml.txt (use a virtualenv)
+    - tests/ — pytest suite for the pipeline (4 PM rule, leakage, filters, append-only tables, backtest)
 
     Power BI / analytics export
 

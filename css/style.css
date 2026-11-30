@@ -2082,3 +2082,245 @@ header.hero p {
 .dash-nowrap {
     white-space: nowrap;
 }
+
+/* ---------------------------------------------------------------------------
+   Sentiment Signals (signals.html). Builds on the dash-* dashboard components.
+   --------------------------------------------------------------------------- */
+
+.sig-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sig-controls-spaced {
+    justify-content: space-between;
+    margin-top: 22px;
+}
+
+.sig-controls .dash-controls {
+    margin: 0;
+}
+
+.sig-subhead {
+    color: var(--rb-900);
+    font-size: 0.92em;
+    font-weight: 700;
+    margin: 18px 0 10px;
+}
+
+.sig-controls .sig-subhead {
+    margin: 0;
+}
+
+.sig-note {
+    color: var(--muted);
+    font-size: 0.8em;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.sig-table td {
+    vertical-align: middle;
+}
+
+.sig-row {
+    cursor: pointer;
+}
+
+.sig-row:focus-visible {
+    outline: 2px solid var(--rb-500);
+    outline-offset: -2px;
+}
+
+.sig-row.is-selected td {
+    background: var(--rb-100);
+}
+
+.sig-sent-cell {
+    white-space: nowrap;
+}
+
+.sig-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.sig-bar {
+    position: relative;
+    display: inline-block;
+    width: 72px;
+    height: 8px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 4px;
+    background: var(--rb-50);
+    box-shadow: inset 0 0 0 1px var(--rb-100);
+}
+
+.sig-bar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -2px;
+    bottom: -2px;
+    width: 1px;
+    background: #a3abc9;
+}
+
+.sig-bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+
+.sig-bar-pos {
+    left: 50%;
+    border-radius: 0 4px 4px 0;
+    background: #2a78d6;
+}
+
+.sig-bar-neg {
+    right: 50%;
+    border-radius: 4px 0 0 4px;
+    background: #e34948;
+}
+
+.sig-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sig-up {
+    background: #e6f4ea;
+    color: #1a7f37;
+}
+
+.sig-down {
+    background: #fdecea;
+    color: #b3261e;
+}
+
+.sig-check-yes,
+.sig-check-no {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sig-check-yes { color: #1a7f37; }
+.sig-check-no { color: #b3261e; }
+
+.sig-detail-grid {
+    margin-top: 6px;
+}
+
+.sig-headlines {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.sig-headline {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 0.88em;
+    line-height: 1.45;
+}
+
+.sig-headline a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sig-headline a:hover {
+    color: var(--rb-600);
+    text-decoration: underline;
+}
+
+.sig-meta {
+    color: var(--muted);
+    font-size: 0.86em;
+    margin-top: 2px;
+}
+
+.sig-score {
+    display: block;
+    padding: 3px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.84em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sig-score-pos { background: #e8f0fb; color: #1c5cab; }
+.sig-score-neg { background: #fdecea; color: #b3261e; }
+.sig-score-neu { background: var(--rb-50); color: var(--muted); }
+
+.sig-deployed td {
+    background: #fff8e1;
+}
+
+.sig-benchmark td {
+    font-style: italic;
+}
+
+.sig-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--rb-950);
+    font-size: 0.72em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.sig-ic-tiles {
+    grid-template-columns: 1fr;
+}
+
+.sig-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.88em;
+    line-height: 1.55;
+}
+
+.sig-rules strong {
+    color: var(--rb-900);
+}
+
+@media (max-width: 768px) {
+    .sig-controls-spaced {
+        justify-content: flex-start;
+    }
+
+    .sig-bar {
+        width: 48px;
+    }
+
+    .sig-hide-sm {
+        display: none;
+    }
+}

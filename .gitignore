@@ -4,3 +4,13 @@ node_modules/
 .DS_Store
 .env
 server/.env
+
+# Sentiment pipeline
+.venv/
+data/raw/
+data/sentiment.db
+data/sentiment.db-wal
+data/sentiment.db-shm
+ml/artifacts/model.joblib
+.pytest_cache/
+data/pipeline.log

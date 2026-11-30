@@ -9,6 +9,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 import dashboard_logic
+import signals_logic
 from advanced_analytics import PortfolioBuilder, RetirementProjector
 from calculator_logic import DB_PATH, InvestmentCalculator
 
@@ -441,6 +442,40 @@ def dashboard_rolling_windows():
         return jsonify({'error': str(e)}), 400
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+
+# ---------------------------------------------------------------------------
+# Sentiment Signals (signals.html). Read-only over data/sentiment.db; see signals_logic.py.
+# ---------------------------------------------------------------------------
+
+def _signals(fn, *args):
+    try:
+        return jsonify(fn(*args))
+    except signals_logic.NotReady as e:
+        return jsonify({'error': str(e)}), 503
+    except ValueError as e:
+        return jsonify({'error': str(e)}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/signals/overview', methods=['GET'])
+def signals_overview():
+    return _signals(signals_logic.overview)
+
+
+@app.route('/api/signals/ticker/<symbol>', methods=['GET'])
+def signals_ticker(symbol):
+    try:
+        start, end = _date_arg('start'), _date_arg('end')
+    except ValueError:
+        return jsonify({'error': 'start and end must be YYYY-MM-DD.'}), 400
+    return _signals(signals_logic.ticker_detail, symbol, start, end)
+
+
+@app.route('/api/signals/report', methods=['GET'])
+def signals_report():
+    return _signals(signals_logic.report)
 
 
 if __name__ == '__main__':

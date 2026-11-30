@@ -1,0 +1,18 @@
+# Sentiment pipeline (ml/). Install into a virtual environment:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-ml.txt
+# Versions are the ones the results in ml/README.md were produced with.
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+yfinance==1.8.0
+exchange_calendars==4.13.4
+torch==2.15.0
+transformers==5.24.1
+shap==0.54.1
+requests==2.34.2
+python-dotenv==1.2.4
+pytest==9.2.0
+# The Flask API (server/app.py) only needs requirements.txt; it reads the pipeline's SQLite file.
+Flask==3.1.3
+flask-cors==6.0.5

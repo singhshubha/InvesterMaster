@@ -6,6 +6,7 @@ const NAV_LINKS = [
     { href: 'index.html', label: 'Home', icon: 'fa-home' },
     { href: 'calculator.html', label: 'Calculator', icon: 'fa-calculator' },
     { href: 'dashboard.html', label: 'Dashboard', icon: 'fa-chart-pie' },
+    { href: 'signals.html', label: 'Signals', icon: 'fa-newspaper' },
     { href: 'portfolio.html', label: 'Portfolio', icon: 'fa-folder' }
 ];
 
