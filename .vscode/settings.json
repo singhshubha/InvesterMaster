@@ -1,3 +1,19 @@
 {
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    // The Flask API's SQLite reads touch data/*.db-shm, and the pipeline writes data/ and ml/.
+    // Without these, every API call made by a page triggers a Live Server reload, which calls the API again.
+    "liveServer.settings.ignoreFiles": [
+        ".vscode/**",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.ts",
+        "node_modules/**",
+        "venv/**",
+        ".venv/**",
+        "data/**",
+        "ml/**",
+        "tests/**",
+        "powerbi_export/**",
+        "**/__pycache__/**"
+    ]
 }
